@@ -1,0 +1,157 @@
+/* ---------------------------
+  Reset & base styles
+--------------------------- */
+@media (max-width: 768px){
+  .chapter {
+    padding: 30px;
+    margin: 50px 20px;
+  }
+}
+#introduction {
+  background: rgba(253, 246, 227, 0.9); /* slightly lighter than chapters */
+  border: 2px dashed #bfa87f;          /* sets it apart as a preface */
+  padding: 60px 50px;
+  margin: 80px auto;
+}
+
+#introduction p {
+  font-style: italic;      /* makes it feel like a whisper to the reader */
+  color: #000000;          /* soft, readable vintage brown */
+  text-align: center;      /* centered lines for elegance */
+  line-height: 1.8;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background: #fdf6e3 url('assets/bg-paper.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #3b2f2f;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* ---------------------------
+  Header
+--------------------------- */
+header {
+  text-align: center;
+  padding: 50px 20px 30px 20px;
+}
+
+header h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3em;
+  color: #e7d809;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2em;
+  color: #ffffff;
+}
+
+/* ---------------------------
+  Book container
+--------------------------- */
+.book {
+  perspective: 1000px; /* optional for 3D page effect */
+}
+
+/* ---------------------------
+  Chapters
+--------------------------- */
+.chapter {
+  max-width: 700px;
+  margin: 10px auto;
+  padding: 50px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(5, 3, 3, 0.1);
+  
+  /* Initial invisible state for fade-in animation */
+  opacity: 0;
+  transform: translateY(80px) scale(0.98) rotateX(2deg);
+  transition: all 1s ease;
+}
+
+/* Show chapter when scrolled */
+.chapter.show {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotateX(0deg);
+}
+
+/* Chapter title */
+.chapter h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.8em;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #700f0f;
+}
+.chapter p {
+  color: #0c0906; /* lighter brown color */
+  font-size: 1.1em;
+  margin-bottom: 15px;
+}
+.chapter p:hover {
+  color: #f53100; /* lighter on hover */
+  transition: color 0.3s ease;
+}
+
+
+
+/* ---------------------------
+  Stanza styling
+--------------------------- */
+.stanza {
+  max-width: 600px;       /* keep stanza block readable */
+  margin: 0 auto 1px auto; /* center block + bottom spacing */
+  text-align: center;     /* center text inside stanza */
+  position: relative;
+}
+
+/* Optional flourish between stanzas */
+.stanza:not(:last-child)::after {
+  content: "✧";             /* little star ornament */
+  display: block;
+  text-align: center;
+  margin: 20px 0;
+  color: #9e6c07;
+  opacity: 0.4;
+  font-size: 1.5em;
+}
+
+/* Paragraph lines inside stanza */
+.stanza p {
+  margin-bottom: 1px;
+  font-size: 1.1em;
+}
+
+/* ---------------------------
+  Footer
+--------------------------- */
+footer {
+  text-align: center;
+  padding: 50px 20px;
+  color: #f7f7f7;
+  font-style: italic;
+  font-size: 0.95em;
+}
+
+/* ---------------------------
+  Optional ambient sepia overlay
+--------------------------- */
+body::after {
+  content: "";
+  position: fixed;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(243, 243, 242, 0.2);
+  pointer-events: none;
+}
